@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRIP Timetable Nov-Dec 2025 - All Weeks</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @media print {
+            .no-print { display: none; }
+            body { 
+                background: white !important;
+                margin: 0;
+                padding: 0;
+            }
+            .container {
+                max-width: 100%;
+                padding: 15px;
+            }
+            .week-section { 
+                page-break-before: always;
+                page-break-inside: avoid;
+                margin-bottom: 0;
+            }
+            .week-section:first-of-type {
+                page-break-before: auto;
+            }
+            .header {
+                page-break-after: avoid;
+            }
+            .daily-schedule {
+                page-break-after: avoid;
+            }
+            .day-card {
+                page-break-inside: avoid;
+            }
+            .notes {
+                page-break-before: always;
+            }
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .download-button {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .word-button {
+            position: fixed;
+            top: 120px;
+            right: 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #5568d3;
+        }
+        
+        .download-button:hover {
+            background: #b91c1c;
+        }
+        
+        .word-button:hover {
+            background: #1d4ed8;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+        }
+        
+        .header {
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #1e293b;
+            font-size: 28px;
+            margin: 0 0 8px 0;
+        }
+        
+        .header h2 {
+            color: #667eea;
+            font-size: 20px;
+            margin: 0 0 4px 0;
+        }
+        
+        .header p {
+            color: #64748b;
+            margin: 4px 0;
+        }
+        
+        .daily-schedule {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .daily-schedule h3 {
+            color: #1e293b;
+            font-size: 18px;
+            margin: 0 0 15px 0;
+        }
+        
+        .schedule-row {
+            display: flex;
+            padding: 10px;
+            background: white;
+            margin-bottom: 8px;
+            border-radius: 6px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .schedule-row .time {
+            font-weight: bold;
+            color: #475569;
+            min-width: 140px;
+        }
+        
+        .schedule-row .activity {
+            color: #64748b;
+        }
+        
+        .weekend-note {
+            background: #fef3c7;
+            padding: 12px;
+            border-radius: 6px;
+            border: 2px solid #fbbf24;
+            margin-top: 12px;
+        }
+        
+        .weekend-note strong {
+            color: #92400e;
+        }
+        
+        .weekend-note p {
+            color: #78350f;
+            margin: 4px 0 0 0;
+        }
+        
+        .week-section {
+            margin-bottom: 40px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            background: white;
+        }
+        
+        .week-header {
+            background: #667eea;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .day-card {
+            margin-bottom: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+        }
+        
+        .day-header {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 12px;
+        }
+        
+        .monday { background: #dc2626; border-color: #fee2e2; }
+        .tuesday { background: #2563eb; border-color: #dbeafe; }
+        .wednesday { background: #6b7280; border-color: #e5e7eb; }
+        .thursday { background: #ea580c; border-color: #fed7aa; }
+        .friday { background: #7c3aed; border-color: #ddd6fe; }
+        .saturday { background: #16a34a; border-color: #dcfce7; }
+        .sunday { background: #f59e0b; border-color: #fef3c7; }
+        
+        .activity-box {
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        
+        .activity-box strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+        
+        .coordinator-box {
+            background: #f0fdf4;
+            padding: 10px;
+            border-radius: 6px;
+            border-left: 3px solid #16a34a;
+            color: #166534;
+            font-weight: 600;
+        }
+        
+        .intern-list {
+            margin: 8px 0 0 16px;
+            color: #475569;
+        }
+        
+        .notes {
+            background: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            border: 2px solid #cbd5e1;
+            margin-top: 30px;
+        }
+        
+        .notes h4 {
+            color: #475569;
+            margin: 0 0 10px 0;
+        }
+        
+        .notes ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-button no-print" onclick="window.print(); return false;">🖨️ PRINT</button>
+    <button class="download-button no-print" onclick="downloadPDF()">📄 DOWNLOAD PDF</button>
+    <button class="word-button no-print" onclick="downloadWord()">📝 DOWNLOAD WORD</button>
+    
+    <script>
+        function downloadPDF() {
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: 'CRIP_Timetable_Nov_Dec_2025.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+        
+        function downloadWord() {
+            const content = document.querySelector('.container').innerHTML;
+            const header = `
+                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+                <head><meta charset='utf-8'><title>CRIP Timetable</title></head>
+                <body>
+            `;
+            const footer = '</body></html>';
+            const sourceHTML = header + content + footer;
+            
+            const blob = new Blob(['\ufeff', sourceHTML], {
+                type: 'application/msword'
+            });
+            
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'CRIP_Timetable_Nov_Dec_2025.doc';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+    
+    <div class="no-print" style="text-align: center; padding: 20px; background: #fef3c7; border-radius: 8px; margin-bottom: 20px; border: 2px solid #fbbf24;">
+        <p style="color: #92400e; font-weight: bold; margin: 0 0 10px 0;">📌 HOW TO PRINT:</p>
+        <p style="color: #78350f; margin: 0; font-size: 14px;">
+            Press <strong>Ctrl + P</strong> (Windows) or <strong>Cmd + P</strong> (Mac) to print all weeks at once.<br>
+            Or use the print button above.
+        </p>
+    </div>
+    
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>JAIN AGM AMCH, VARUR</h1>
+            <h2>Compulsory Rotational Internship Program (CRIP)</h2>
+            <p><strong>November 2025 - December 2025</strong></p>
+            <p style="font-size: 14px; font-style: italic;">
+                Principal: Dr Aakash Kembhavi | Medical Superintendent: Dr Anita Kadagad
+            </p>
+        </div>
+        
+        <!-- Daily Schedule -->
+        <div class="daily-schedule">
+            <h3>📋 DAILY ROUTINE (Monday - Friday)</h3>
+            <div class="schedule-row">
+                <span class="time">9:30 AM - 9:45 AM</span>
+                <span class="activity">Reporting Time</span>
+            </div>
+            <div class="schedule-row">
+                <span class="time">9:45 AM - 10:00 AM</span>
+                <span class="activity">Prayer Session</span>
+            </div>
+            <div class="schedule-row">
+                <span class="time">10:00 AM - 1:00 PM</span>
+                <span class="activity">Clinical Work - OPD & IPD (All Interns)</span>
+            </div>
+            <div class="weekend-note">
+                <strong>Saturday & Sunday:</strong>
+                <p>10:00 AM - 5:00 PM - Full Day Clinical Work (OPD & IPD)</p>
+            </div>
+        </div>
+        
+        <!-- Week 1: Nov 3-9 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 1: November 3 - 9, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Ashwini (Dravyaguna)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 1<br>• Intern 2</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Bhagyashree (Dravyaguna)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Savitri (Dravyaguna)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 1<br>• Intern 2<br>• Intern 3<br>• Intern 4<br>• Intern 5</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Roja (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 8: Dec 22-28 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 8: December 22 - 28, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Naganur (Shalakya)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 15<br>• Intern 16</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Siddaling (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Vishala (Dravyaguna)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 36<br>• Intern 37<br>• Intern 38<br>• Intern 39<br>• Intern 40</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Sandhya (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Important Notes -->
+        <div class="notes">
+            <h4>⚠️ Important Notes:</h4>
+            <ul>
+                <li>All interns must attend written tests on Monday and Thursday</li>
+                <li>Clinical Skills Assessment: 5 interns per week (rotational basis)</li>
+                <li>Seminar Presentations: 2 interns per week</li>
+                <li>Monday to Friday: Clinical work 10:00 AM - 1:00 PM, plus scheduled activities</li>
+                <li><strong>Saturday & Sunday: Full day clinical work 10:00 AM - 5:00 PM (7 days a week duty)</strong></li>
+                <li>Punctuality is essential - reporting time strictly at 9:30 AM (Mon-Fri)</li>
+                <li>Coordinators are responsible for conducting and evaluating respective activities</li>
+            </ul>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px; padding: 20px; background: #f8fafc; border-radius: 8px;">
+            <p style="color: #475569; margin: 0; font-size: 14px;">
+                <strong>Approved by:</strong><br>
+                Dr Aakash Kembhavi, Principal | Dr Anita Kadagad, Medical Superintendent<br>
+                JAIN AGM AMCH, VARUR
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 2: Nov 10-16 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 2: November 10 - 16, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Manjula (Rasa Shastra)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 3<br>• Intern 4</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Sahana (Rasa Shastra)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Deeksha (Rasa Shastra)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 6<br>• Intern 7<br>• Intern 8<br>• Intern 9<br>• Intern 10</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Jagadeesh (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 3: Nov 17-23 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 3: November 17 - 23, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Praveen (Agada Tantra)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 5<br>• Intern 6</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Vishalaxi (Agada Tantra)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Bhuvaneshwari (Kayachikitsa)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 11<br>• Intern 12<br>• Intern 13<br>• Intern 14<br>• Intern 15</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Yallamma (Prasuti Tantra)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 4: Nov 24-30 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 4: November 24 - 30, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Suhel (Swastha Vritta)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 7<br>• Intern 8</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Vijayalaxmi (Kayachikitsa)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Umar (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 16<br>• Intern 17<br>• Intern 18<br>• Intern 19<br>• Intern 20</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Radha (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 5: Dec 1-7 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 5: December 1 - 7, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Sneha (Roga Nidana)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 9<br>• Intern 10</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Mubeena (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Vishwaradhya (Kaumarabhritya)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 21<br>• Intern 22<br>• Intern 23<br>• Intern 24<br>• Intern 25</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Saeeda (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 6: Dec 8-14 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 6: December 8 - 14, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Murugesh (Kayachikitsa)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 11<br>• Intern 12</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Mulla (Kaumarabhritya)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Jyothika (Prasuti Tantra)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 26<br>• Intern 27<br>• Intern 28<br>• Intern 29<br>• Intern 30</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Bibi Rasheeda (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
+                <div class="day-header">SUNDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+        </div>
+        
+        <!-- Week 7: Dec 15-21 -->
+        <div class="week-section">
+            <div class="week-header">WEEK 7: December 15 - 21, 2025</div>
+            
+            <div class="day-card monday">
+                <div class="day-header">MONDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Pradeep (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card tuesday">
+                <div class="day-header">TUESDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Seminar Presentation</strong>
+                    <p><strong>Presenters:</strong></p>
+                    <div class="intern-list">• Intern 13<br>• Intern 14</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Satish (Prasuti Tantra)</div>
+            </div>
+            
+            <div class="day-card wednesday">
+                <div class="day-header">WEDNESDAY</div>
+                <p style="color: #6b7280; margin: 0; font-style: italic;">Clinical Work Only (10:00 AM - 1:00 PM)</p>
+            </div>
+            
+            <div class="day-card thursday">
+                <div class="day-header">THURSDAY</div>
+                <div class="activity-box">
+                    <strong>4:00 PM - 5:00 PM: Written Test</strong>
+                    <p>For: All Interns</p>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Sandhya (Panchakarma)</div>
+            </div>
+            
+            <div class="day-card friday">
+                <div class="day-header">FRIDAY</div>
+                <div class="activity-box">
+                    <strong>3:00 PM - 5:00 PM: Clinical Skills Assessment</strong>
+                    <p><strong>Interns for Assessment:</strong></p>
+                    <div class="intern-list">• Intern 31<br>• Intern 32<br>• Intern 33<br>• Intern 34<br>• Intern 35</div>
+                </div>
+                <div class="coordinator-box">Coordinator: Dr Pradeep (Shalya Tantra)</div>
+            </div>
+            
+            <div class="day-card saturday">
+                <div class="day-header">SATURDAY</div>
+                <p style="margin: 0;"><strong>10:00 AM - 5:00 PM: Full Day Clinical Work</strong><br>OPD & IPD Duties (All Interns)</p>
+            </div>
+            
+            <div class="day-card sunday">
